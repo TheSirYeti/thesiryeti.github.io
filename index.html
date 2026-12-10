@@ -1,89 +1,70 @@
 <!DOCTYPE html>
-<html lang="en-us">
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Interactive Portfolio</title>
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Juan Pablo Rshaid - Interactive Portfolio</title>
+    <meta name="description" content="Juan Pablo Rshaid's CV, as an interactive experience: an old computer and Task-o, a taco who shows you around. Game developer and co-founder of Three Happy Cones.">
+    <meta name="theme-color" content="#000000">
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <!-- Link previews (Discord, WhatsApp, LinkedIn, X...). Absolute URLs come from SITE_URL, set by Tools > Build > WebGL Full Window. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Juan Pablo Rshaid - Interactive Portfolio">
+    <meta property="og:description" content="Juan Pablo Rshaid's CV, as an interactive experience: an old computer and Task-o, a taco who shows you around. Game developer and co-founder of Three Happy Cones.">
+    <meta property="og:site_name" content="Juan Pablo Rshaid">
+    <meta property="og:url" content="https://thesiryeti.github.io/">
+    <meta property="og:image" content="https://thesiryeti.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Task-o the taco waving next to the title Juan Pablo Rshaid - Interactive Portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Juan Pablo Rshaid - Interactive Portfolio">
+    <meta name="twitter:description" content="Juan Pablo Rshaid's CV, as an interactive experience: an old computer and Task-o, a taco who shows you around. Game developer and co-founder of Three Happy Cones.">
+    <meta name="twitter:image" content="https://thesiryeti.github.io/og-image.png">
+    <link rel="alternate" type="application/json+oembed" href="https://thesiryeti.github.io/oembed.json" title="Juan Pablo Rshaid - Interactive Portfolio">
   </head>
-  <body class="dark">
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas"></canvas>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading">
+      <div id="loading-text">loading</div>
+      <div id="bar"><div id="bar-fill"></div></div>
     </div>
-    <div id="loading-cover" style="display:none;">
-      <div id="unity-loading-bar">
-        <div id="unity-logo"><img src="logo.png"></div>
-        <div id="unity-progress-bar-empty" style="display: none;">
-          <div id="unity-progress-bar-full"></div>
-        </div>
-        <div class="spinner"></div>
-      </div>
-    </div>
-    <div id="unity-fullscreen-button" style="display: none;"></div>
     <script>
-      const hideFullScreenButton = "";
       const buildUrl = "Build";
-      const loaderUrl = buildUrl + "/a20fbb337af39ed256f908cedc780059.loader.js";
       const config = {
-        dataUrl: buildUrl + "/02773ebb718d28f32198a7d46730329c.data.unityweb",
-        frameworkUrl: buildUrl + "/8cbd0f0cb9440e5e5740634474d3fbac.framework.js.unityweb",
-        codeUrl: buildUrl + "/93979a774032f133ba0cf9728b410e26.wasm.unityweb",
+        dataUrl: buildUrl + "/474a389e2319d8faeb281ceecc9ce4ed.data.unityweb",
+        frameworkUrl: buildUrl + "/56d76f18ab2ebb6c2330cebb39cf4fd7.framework.js.unityweb",
+        codeUrl: buildUrl + "/8b1395d828299e8be01061b3c50ca493.wasm.unityweb",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Juan Pablo Rshaid",
         productName: "Interactive Portfolio",
         productVersion: "0.1.1",
+        // Sharp on high-DPI screens, but capped: a 4K laptop at 3x would render 3x the pixels for no visible gain.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       };
 
-      const container = document.querySelector("#unity-container");
       const canvas = document.querySelector("#unity-canvas");
-      const loadingCover = document.querySelector("#loading-cover");
-      const progressBarEmpty = document.querySelector("#unity-progress-bar-empty");
-      const progressBarFull = document.querySelector("#unity-progress-bar-full");
-      const fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      const spinner = document.querySelector('.spinner');
+      const loading = document.querySelector("#loading");
+      const fill = document.querySelector("#bar-fill");
+      const es = (navigator.language || "").toLowerCase().startsWith("es");
+      document.querySelector("#loading-text").textContent = es ? "cargando" : "loading";
 
-      const canFullscreen = (function() {
-        for (const key of [
-            'exitFullscreen',
-            'webkitExitFullscreen',
-            'webkitCancelFullScreen',
-            'mozCancelFullScreen',
-            'msExitFullscreen',
-          ]) {
-          if (key in document) {
-            return true;
-          }
-        }
-        return false;
-      }());
-
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        container.className = "unity-mobile";
-        config.devicePixelRatio = 1;
-      }
-      loadingCover.style.display = "";
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) config.devicePixelRatio = 1;
+      // Keyboard input goes to the game as soon as the page is clicked (matters inside an iframe).
+      window.addEventListener("pointerdown", () => { window.focus(); canvas.focus(); });
 
       const script = document.createElement("script");
-      script.src = loaderUrl;
+      script.src = buildUrl + "/42cd3adfaf9e4ea10ac6b6eed2e34ce6.loader.js";
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          spinner.style.display = "none";
-          progressBarEmpty.style.display = "";
-          progressBarFull.style.width = `${100 * progress}%`;
-        }).then((unityInstance) => {
-          loadingCover.style.display = "none";
-          if (canFullscreen) {
-            if (!hideFullScreenButton) {
-              fullscreenButton.style.display = "";
-            }
-            fullscreenButton.onclick = () => {
-              unityInstance.SetFullscreen(1);
-            };
-          }
+          fill.style.width = (100 * progress) + "%";
+        }).then(() => {
+          loading.classList.add("done");
+          setTimeout(() => loading.remove(), 600);
+          canvas.focus();
         }).catch((message) => {
-          alert(message);
+          document.querySelector("#loading-text").textContent = message;
         });
       };
       document.body.appendChild(script);

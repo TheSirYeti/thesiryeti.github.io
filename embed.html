@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Embed: Juan Pablo Rshaid - Interactive Portfolio</title>
+<style>body{background:#111;color:#ddd;font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px}pre{background:#000;color:#9fe;padding:14px;overflow:auto;border:1px solid #333}button{margin:-6px 0 22px;padding:4px 14px}code{color:#f8c}h2{margin-top:36px}img{max-width:100%;border:1px solid #333}</style></head><body>
+<h1>Juan Pablo Rshaid - Interactive Portfolio: embed</h1>
+<h2>Link</h2>
+<pre id="link">https://thesiryeti.github.io/</pre><button onclick="navigator.clipboard.writeText(document.getElementById('link').innerText)">Copy</button>
+<h2>Whole page</h2><p>Paste into an otherwise empty page: the game covers the whole window.</p>
+<pre id="full">&lt;iframe src="https://thesiryeti.github.io/" title="Juan Pablo Rshaid - Interactive Portfolio"
+  style="position:fixed;inset:0;width:100%;height:100%;border:0"
+  allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen&gt;&lt;/iframe&gt;</pre><button onclick="navigator.clipboard.writeText(document.getElementById('full').innerText)">Copy</button>
+<h2>Inside a page (16:9)</h2><p>Takes the full width of whatever it's placed in.</p>
+<pre id="box">&lt;div style="position:relative;width:100%;aspect-ratio:16/9;background:#000"&gt;
+  &lt;iframe src="https://thesiryeti.github.io/" title="Juan Pablo Rshaid - Interactive Portfolio"
+    style="position:absolute;inset:0;width:100%;height:100%;border:0"
+    allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</pre><button onclick="navigator.clipboard.writeText(document.getElementById('box').innerText)">Copy</button>
+<h2>itch.io</h2><ol><li>Upload the .zip next to this folder, kind of project <b>HTML</b>, and tick <b>This file will be played in the browser</b>.</li><li>Embed options: <b>Embed in page</b>, viewport <b>1280 x 720</b>.</li><li>Tick <b>Fullscreen button</b> and <b>Mobile friendly</b> (orientation: landscape). For the game to fill the whole screen straight away, choose <b>Click to launch in fullscreen</b> instead.</li><li>Leave <b>SharedArrayBuffer support</b> off: this build doesn't use threads.</li></ol>
+<h2>Link previews</h2><p>When the link is shared (Discord, WhatsApp, LinkedIn, X...), it shows this card. The tags are in <code>index.html</code>; <code>oembed.json</code> is the oEmbed version.</p>
+<img src="og-image.png" alt="Link preview image"><p><b>Juan Pablo Rshaid - Interactive Portfolio</b><br>Juan Pablo Rshaid's CV, as an interactive experience: an old computer and Task-o, a taco who shows you around. Game developer and co-founder of Three Happy Cones.</p>
+</body></html>

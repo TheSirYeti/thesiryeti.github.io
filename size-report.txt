@@ -1,0 +1,67 @@
+Size report, 2026-12-10 17:25
+
+DOWNLOAD (what a visitor's browser fetches, compressed)
+      40,96 MB  474a389e2319d8faeb281ceecc9ce4ed.data.unityweb
+       6,33 MB  8b1395d828299e8be01061b3c50ca493.wasm.unityweb
+       0,11 MB  42cd3adfaf9e4ea10ac6b6eed2e34ce6.loader.js
+       0,07 MB  56d76f18ab2ebb6c2330cebb39cf4fd7.framework.js.unityweb
+      47,47 MB  total   (under ~30 MB is comfortable; the first visit only, it's cached after)
+
+BY KIND (uncompressed, inside the data file)
+      71,83 MB  Texture2D (128)
+      34,04 MB  AudioClip (276)
+       5,94 MB  Material (87)
+       4,27 MB  Mesh (13)
+       2,88 MB  Shader (70)
+       0,43 MB  AnimationClip (23)
+       0,27 MB  MonoScript (2220)
+       0,13 MB  Cubemap (1)
+       0,06 MB  ComputeShader (3)
+       0,04 MB  MonoBehaviour (40)
+       0,01 MB  Object (1)
+       0,01 MB  AnimatorController (4)
+
+BIGGEST ASSETS (uncompressed)
+       9,55 MB  Texture2D      Assets/Resources/CV/hoja_education_es.png
+       9,55 MB  Texture2D      Assets/Resources/CV/hoja_experience_es.png
+       9,55 MB  Texture2D      Assets/Resources/CV/hoja_aboutme_es.png
+       9,55 MB  Texture2D      Assets/0_Art/Textures/Hojas/hoja_experience.png
+       9,55 MB  Texture2D      Assets/0_Art/Textures/Hojas/hoja_education.png
+       9,55 MB  Texture2D      Assets/0_Art/Textures/Hojas/hoja_aboutme.png
+       4,40 MB  AudioClip      Assets/Music/mainmenu.mp3
+       2,73 MB  Mesh           Assets/0_Art/Characters/Taco/CoolTaco Rigged.fbx
+       2,67 MB  Texture2D      Built-in Texture2D: Splash Screen Unity Logo
+       1,62 MB  Shader         Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader
+       1,33 MB  Texture2D      Assets/0_Art/Models/Keyboard/source/textures/KeyBoard_01_normal.jpg
+       1,14 MB  AudioClip      Assets/Sounds/Generic/PC.mp3
+       1,03 MB  Material       Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset
+       1,01 MB  Material       Assets/0_Art/UI/Fonts/Daydream SDF.asset
+       1,00 MB  Material       Assets/0_Art/UI/Fonts/game_over SDF.asset
+       1,00 MB  Material       Assets/0_Art/UI/Fonts/LLPIXEL3 SDF.asset
+       1,00 MB  Material       Assets/0_Art/UI/Fonts/Cream Cake SDF.asset
+       0,67 MB  Texture2D      Assets/0_Art/Models/Keyboard/source/textures/KeyBoard_01_metallic.jpg
+       0,67 MB  Texture2D      Assets/0_Art/Models/Keyboard/source/textures/KeyBoard_01_albedo.jpg
+       0,52 MB  AudioClip      Assets/Sounds/Generic/night.mp3
+       0,50 MB  AudioClip      Assets/Resources/Horror/drone.wav
+       0,43 MB  AudioClip      Assets/Resources/Horror/Voice/es/mad3.wav
+       0,41 MB  Mesh           Assets/0_Art/Models/Arms/source/MyRiggedArms2.fbx
+       0,36 MB  AudioClip      Assets/Resources/Horror/Voice/es/fq2yes2.wav
+       0,36 MB  AudioClip      Assets/Resources/Horror/Voice/mad3.wav
+       0,34 MB  Material       Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+       0,33 MB  AudioClip      Assets/Resources/Horror/Voice/es/q2.wav
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-0_comp_light.exr
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-4_comp_light.exr
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-2_comp_light.exr
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-3_comp_light.exr
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-1_comp_light.exr
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-3_comp_dir.png
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-4_comp_dir.png
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-2_comp_dir.png
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-0_comp_dir.png
+       0,33 MB  Texture2D      Assets/Scenes/MonitorScreen/Lightmap-1_comp_dir.png
+       0,33 MB  Texture2D      Packages/com.unity.probuilder/Content/Material/Textures/GridBox_Collider.png
+       0,33 MB  Texture2D      Packages/com.unity.probuilder/Content/Material/Textures/GridBox_Trigger.png
+       0,33 MB  Texture2D      Assets/TextMesh Pro/Sprites/EmojiOne.png
+
+Textures: lower Max Size in the import settings (WebGL tab). Audio: mono, lower quality.
+Anything in a Resources folder ships even if nothing uses it.
